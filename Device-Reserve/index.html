@@ -1,0 +1,1334 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Device-Reserve | Plataforma de Gerenciamento e Empréstimo de Equipamentos</title>
+  <meta name="description"
+    content="Device-Reserve: Plataforma SaaS inteligente para gerenciamento de ativos de TI, reserva e empréstimo de notebooks e tablets, logística ITSM e BI Analytics.">
+  <meta name="theme-color" content="#4f46e5">
+  <link rel="manifest" href="manifest.json">
+
+  <!-- Folhas de estilo -->
+  <link rel="stylesheet" href="css/main.css?v=48">
+  <link rel="stylesheet" href="css/components.css?v=48">
+  <link rel="stylesheet" href="css/calendar.css?v=48">
+</head>
+
+<body>
+  <div class="app-container">
+    <!-- Barra lateral de navegação -->
+    <aside class="app-sidebar">
+      <!-- Brand -->
+      <div class="brand-wrapper" onclick="window.app.switchTab('tab-calendar')">
+        <div class="brand-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <rect x="2" y="3" width="14" height="10" rx="2"></rect>
+            <path d="M2 17h14"></path>
+            <rect x="15" y="9" width="7" height="12" rx="1.5"></rect>
+            <line x1="18.5" y1="18" x2="18.51" y2="18"></line>
+          </svg>
+        </div>
+        <div class="brand-text-col">
+          <h1 class="brand-title" id="header-brand-title">Device-Reserve</h1>
+          <span class="brand-subtitle" id="header-brand-subtitle">Plataforma de Gerenciamento e Empréstimo de Equipamentos</span>
+        </div>
+      </div>
+
+      <!-- Sidebar Navigation -->
+      <nav class="nav-tabs">
+        <div class="sidebar-section-label">Operação & Empréstimos</div>
+
+        <button class="nav-tab-btn active" data-tab="tab-calendar">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+            <line x1="16" y1="2" x2="16" y2="6"></line>
+            <line x1="8" y1="2" x2="8" y2="6"></line>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+          </svg>
+          <span>Visão Geral & Agenda</span>
+        </button>
+
+        <button class="nav-tab-btn" data-tab="tab-request">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+            <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+          </svg>
+          <span>Solicitar Equipamentos</span>
+        </button>
+
+        <button class="nav-tab-btn" data-tab="tab-tracking">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span>Rastrear Pedidos</span>
+        </button>
+
+        <div class="sidebar-section-label" style="margin-top: 1rem;">Inteligência & Governança</div>
+
+        <button class="nav-tab-btn" data-tab="tab-analytics" title="Indicadores de Uso, Demanda por Horário e Rankings">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="20" x2="18" y2="10"></line>
+            <line x1="12" y1="20" x2="12" y2="4"></line>
+            <line x1="6" y1="20" x2="6" y2="14"></line>
+          </svg>
+          <span>BI & Analytics</span>
+        </button>
+
+        <button class="nav-tab-btn" data-tab="tab-admin" title="Acesso restrito à equipe de TI e Coordenação">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+          </svg>
+          <span>Central ITSM (TI)</span>
+          <span class="badge-counter" id="pending-badge-counter" style="display: none;">0</span>
+        </button>
+
+        <button class="nav-tab-btn" id="nav-btn-users" data-tab="tab-users" style="display: none;" title="Exclusivo STI: Gerenciar senhas, acessos e permissões de TI 1 e TI 2">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+            <circle cx="9" cy="7" r="4"></circle>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+          </svg>
+          <span>Gerenciar Usuários (TI)</span>
+        </button>
+
+        <button class="nav-tab-btn" id="nav-btn-settings" data-tab="tab-settings" style="display: none;" title="Exclusivo STI: Personalização White-Label, Links de Unidades e Estoque">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path
+              d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z">
+            </path>
+          </svg>
+          <span>Governança & Unidades</span>
+        </button>
+      </nav>
+
+      <!-- Sidebar Footer: Cloud Sync Status -->
+      <div class="sidebar-footer">
+        <div class="cloud-status-box">
+          <span class="cloud-pulse-dot"></span>
+          <div class="cloud-status-text">
+            <strong>Cloud Sync Ativo</strong>
+            <span>Multi-dispositivos em tempo real</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ==========================================
+         RIGHT WORKSPACE COLUMN (TOPBAR + MAIN + FOOTER)
+         ========================================== -->
+    <div class="workspace-column">
+      <!-- Topbar -->
+      <header class="app-header">
+        <div class="header-inner">
+          <div class="topbar-left-info">
+            <button type="button" class="cmd-palette-trigger" onclick="window.app.openCommandPalette()" title="Busca rápida e comandos do sistema (Ctrl + K)">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <span>Buscar reserva ou ação...</span>
+              <kbd>Ctrl K</kbd>
+            </button>
+            <button type="button" class="btn btn-ghost btn-sm" style="font-size: 0.75rem; font-weight: 700; color: var(--primary-600); padding: 0.35rem 0.65rem;" onclick="window.app.togglePortfolioTour(true)" title="Abrir guia interativo de apresentação do sistema">
+              🎯 Tour Guiado
+            </button>
+          </div>
+
+          <!-- Header Actions: Stock pill + Theme Toggle + Notification Bell + Admin Login Button -->
+          <div class="header-actions">
+            <div class="stock-pill-group" title="Estoque ativo disponível na plataforma">
+              <div class="stock-pill notebook">
+                <span class="stock-dot notebook"></span>
+                <span id="header-stock-nb">30 Notebooks</span>
+              </div>
+              <div style="color: var(--border-color)">|</div>
+              <div class="stock-pill tablet">
+                <span class="stock-dot tablet"></span>
+                <span id="header-stock-tb">20 Tablets</span>
+              </div>
+            </div>
+
+            <!-- Dark / Light Theme Toggle -->
+            <button class="notif-bell-btn" id="theme-toggle-btn" title="Alternar Tema Claro / Escuro">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+              </svg>
+            </button>
+
+            <!-- Notification Bell -->
+            <div class="notif-wrapper">
+              <button class="notif-bell-btn" id="notif-bell-btn" title="Central de Notificações de Reservas">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                  <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                </svg>
+                <span class="notif-badge" id="notif-badge-count" style="display: none;">0</span>
+              </button>
+
+              <!-- Dropdown Menu -->
+              <div class="notif-dropdown" id="notif-dropdown">
+                <div class="notif-dropdown-header">
+                  <span>Notificações de Pedidos</span>
+                  <span style="font-size: 0.725rem; color: var(--primary-600); cursor: pointer;"
+                    onclick="window.Notifications.markAllAsRead()">Marcar como lidas</span>
+                </div>
+                <div class="notif-dropdown-body" id="notif-items-list"></div>
+              </div>
+            </div>
+
+            <!-- Admin Auth Status Pill / Login Button -->
+            <button class="btn btn-secondary btn-sm" id="header-admin-auth-btn" title="Entrar ou Sair como Administrador">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+              </svg>
+              <span>Acesso TI</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+    <!-- Main App Content -->
+    <main class="app-main">
+      <!-- Guia Interativo de Apresentação (Portfólio / LinkedIn) -->
+      <div id="portfolio-tour-banner" class="portfolio-tour-banner" style="display: none;">
+        <div class="portfolio-tour-header">
+          <div>
+            <span class="portfolio-tour-badge">✨ Modo Apresentação Interativa</span>
+            <strong>Explore os 4 pilares técnicos do Device-Reserve:</strong>
+          </div>
+          <button type="button" class="btn btn-ghost btn-sm" onclick="window.app.togglePortfolioTour(false)" title="Fechar guia">✕ Fechar Tour</button>
+        </div>
+        <div class="portfolio-tour-steps">
+          <button type="button" class="tour-step-card" onclick="window.app.runTourStep(1)">
+            <span class="tour-step-num">1</span>
+            <div>
+              <strong>Agenda & Comprovante QR</strong>
+              <span>Clique em uma reserva ou veja o saldo real por horário</span>
+            </div>
+          </button>
+          <button type="button" class="tour-step-card" onclick="window.app.runTourStep(2)">
+            <span class="tour-step-num">2</span>
+            <div>
+              <strong>Nova Reserva Anti-Conflito</strong>
+              <span>Simule um empréstimo misto de Notebooks e Tablets</span>
+            </div>
+          </button>
+          <button type="button" class="tour-step-card" onclick="window.app.runTourStep(3)">
+            <span class="tour-step-num">3</span>
+            <div>
+              <strong>ITSM, Assinatura Digital & Reparos</strong>
+              <span>Teste o checklist de entrega com assinatura na tela</span>
+            </div>
+          </button>
+          <button type="button" class="tour-step-card" onclick="window.app.runTourStep(4)">
+            <span class="tour-step-num">4</span>
+            <div>
+              <strong>BI & Mapa de Calor (07h–18h)</strong>
+              <span>Analise horários de pico, saúde da frota e rankings</span>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <!-- ==========================================
+           TAB 1: CALENDAR & OCCUPANCY VIEW (CLEAN VIEW)
+           ========================================== -->
+      <section id="tab-calendar" class="tab-pane active">
+        <div class="page-header-row">
+          <div class="page-title-group">
+            <h1>Reservas & Ocupação de Aparelhos</h1>
+            <p>Visualização limpa e em tempo real das reservas efetuadas pelos professores.</p>
+          </div>
+          <button class="btn btn-primary" onclick="window.app.switchTab('tab-request')">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+            Fazer Nova Solicitação
+          </button>
+        </div>
+
+        <div class="calendar-layout">
+          <!-- Calendar Header Toolbar -->
+          <div class="calendar-header-toolbar">
+            <div class="calendar-nav-group">
+              <button class="btn btn-secondary btn-sm" id="cal-prev-btn" title="Anterior">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="15 18 9 12 15 6"></polyline>
+                </svg>
+              </button>
+              <button class="btn btn-secondary btn-sm" id="cal-today-btn">Hoje</button>
+              <button class="btn btn-secondary btn-sm" id="cal-next-btn" title="Próximo">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+              </button>
+              <span class="calendar-current-title" id="calendar-title">Carregando...</span>
+            </div>
+
+            <!-- View & Device Toggles -->
+            <div class="calendar-view-toggles">
+              <select class="form-control" id="cal-device-filter"
+                style="width: auto; padding: 0.4rem 0.75rem; font-size: 0.8rem;">
+                <option value="all">Todos Dispositivos</option>
+                <option value="notebooks">Notebooks</option>
+                <option value="tablets">Tablets</option>
+              </select>
+
+              <div class="segmented-control">
+                <button class="segmented-btn active" data-cal-view="schedule"
+                  title="Visão de Agenda por Dias">Agenda</button>
+                <button class="segmented-btn" data-cal-view="month" title="Visão Mensal">Mês</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dynamic Clean Calendar Area -->
+          <div id="calendar-render-area"></div>
+
+          <!-- Calendar Legend -->
+          <div class="calendar-legend">
+            <span style="font-weight: 700; color: var(--text-main);">Status:</span>
+            <div class="legend-item">
+              <span class="badge badge-approved" style="padding: 0.2rem 0.5rem; font-size: 0.7rem;">🟢 Aprovado</span>
+            </div>
+            <div class="legend-item">
+              <span class="badge badge-pending" style="padding: 0.2rem 0.5rem; font-size: 0.7rem;">🟡 Pendente</span>
+            </div>
+            <div class="legend-item">
+              <span class="badge badge-inuse" style="padding: 0.2rem 0.5rem; font-size: 0.7rem;">🔵 Em Uso</span>
+            </div>
+            <div class="legend-item" style="margin-left: auto;">
+              <span style="color: var(--text-muted);">💡 Clique em qualquer reserva para emitir o Comprovante com QR Code.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==========================================
+           TAB 2: TEACHER REQUEST FORM (INTERACTIVE 3-STEP FLOW)
+           ========================================== -->
+      <section id="tab-request" class="tab-pane">
+        <div class="page-header-row">
+          <div class="page-title-group">
+            <h1>Nova Solicitação de Empréstimo</h1>
+            <p>1. Escolha a data no calendário &bull; 2. Selecione os horários (07:00 às 18:00) &bull; 3. Informe as
+              quantidades de Notebooks e/ou Tablets.</p>
+          </div>
+        </div>
+
+        <form id="new-reservation-form">
+          <!-- Step 1 & Step 2: Date Calendar & Hourly Slots (07:00 - 18:00) -->
+          <div class="booking-workflow-grid" style="margin-bottom: 1.5rem;">
+            <!-- Step 1: Mini Date Picker -->
+            <div class="mini-calendar-card">
+              <div class="mini-calendar-header">
+                <button type="button" class="btn btn-secondary btn-sm btn-icon-only" id="picker-prev-month"
+                  title="Mês anterior">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="15 18 9 12 15 6"></polyline>
+                  </svg>
+                </button>
+                <div class="mini-calendar-title" id="picker-month-title">Agosto 2026</div>
+                <button type="button" class="btn btn-secondary btn-sm btn-icon-only" id="picker-next-month"
+                  title="Próximo mês">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="9 18 15 12 9 6"></polyline>
+                  </svg>
+                </button>
+              </div>
+
+              <div class="mini-cal-weekdays">
+                <span>D</span><span>S</span><span>T</span><span>Q</span><span>Q</span><span>S</span><span>S</span>
+              </div>
+              <div class="mini-cal-grid" id="picker-days-grid"></div>
+
+              <div
+                style="margin-top: 1rem; padding-top: 0.75rem; border-top: 1px solid var(--border-color); font-size: 0.75rem; color: var(--text-muted); display: flex; align-items: center; justify-content: space-between;">
+                <span>● Dia com reservas</span>
+                <span>■ Dia selecionado</span>
+              </div>
+            </div>
+
+            <!-- Step 2: Available Hourly Slots (07:00 - 18:00) -->
+            <div class="card">
+              <div class="card-header" style="flex-wrap: wrap; gap: 0.75rem;">
+                <div>
+                  <h2 class="card-title" style="font-size: 1.05rem;">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <circle cx="12" cy="12" r="10"></circle>
+                      <polyline points="12 6 12 12 16 14"></polyline>
+                    </svg>
+                    Horários Disponíveis (07:00 às 18:00)
+                  </h2>
+                  <div class="card-subtitle" id="selected-date-display"
+                    style="font-weight: 700; color: var(--primary-500);">Carregando data...</div>
+                </div>
+                <div>
+                  <span id="selected-slots-count" class="badge badge-returned">Nenhum horário selecionado</span>
+                </div>
+              </div>
+
+              <div class="card-body">
+                <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.875rem;">
+                  Clique nos blocos de horário em que você utilizará os aparelhos com sua turma:
+                </p>
+                <div id="time-slots-container"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 3: Teacher Information & Details Card -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                    <polyline points="14 2 14 8 20 8"></polyline>
+                    <line x1="16" y1="13" x2="8" y2="13"></line>
+                    <line x1="16" y1="17" x2="8" y2="17"></line>
+                    <polyline points="10 9 9 9 8 9"></polyline>
+                  </svg>
+                  Equipamentos Desejados e Dados do Professor
+                </h2>
+                <div class="card-subtitle">Informe a quantidade de cada aparelho e quem irá ministrar a aula.</div>
+              </div>
+            </div>
+
+            <div class="card-body">
+              <!-- Live Stock Preview Alert -->
+              <div id="live-stock-preview" class="stock-preview-box"></div>
+
+              <!-- Device Selection & Quantity (Mixed support: Notebooks and Tablets) -->
+              <div
+                style="background: var(--bg-card-subtle); padding: 1.1rem; border-radius: var(--radius-md); border: 1px solid var(--border-color); margin-bottom: 1.25rem;">
+                <div style="font-size: 0.875rem; font-weight: 700; color: var(--text-main); margin-bottom: 0.75rem;">
+                  Selecione a quantidade de aparelhos (pode mesclar ambos):
+                </div>
+                <div class="form-row">
+                  <div class="form-group" style="margin-bottom: 0;">
+                    <label class="form-label" style="color: var(--notebook-color); font-weight: 700;">
+                      💻 Notebooks
+                    </label>
+                    <input type="number" id="req-nb-quantity" class="form-control" min="0" max="50" value="10">
+                    <span class="form-hint">Deixe 0 se não for utilizar notebooks.</span>
+                  </div>
+
+                  <div class="form-group" style="margin-bottom: 0;">
+                    <label class="form-label" style="color: var(--tablet-color); font-weight: 700;">
+                      📱 Tablets
+                    </label>
+                    <input type="number" id="req-tb-quantity" class="form-control" min="0" max="50" value="0">
+                    <span class="form-hint">Deixe 0 se não for utilizar tablets.</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Teacher Info -->
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label">Nome do(a) Professor(a) <span class="required">*</span></label>
+                  <input type="text" id="req-teacher-name" class="form-control" placeholder="Ex: Profª Mariana Souza"
+                    required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">E-mail Institucional <span class="required">*</span></label>
+                  <input type="email" id="req-email" class="form-control" placeholder="exemplo@colegio.edu.br" required>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label">Disciplina / Matéria <span class="required">*</span></label>
+                  <input type="text" id="req-discipline" class="form-control" placeholder="Ex: História / Química"
+                    required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Turma / Série <span class="required">*</span></label>
+                  <input type="text" id="req-grade-class" class="form-control" placeholder="Ex: 8º Ano B / 2º EM"
+                    required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Telefone / Ramal</label>
+                  <input type="text" id="req-phone" class="form-control" placeholder="(61) 99999-9999">
+                </div>
+              </div>
+
+              <!-- Recurrence Engine -->
+              <div
+                style="background: var(--bg-card-subtle); padding: 1rem; border-radius: var(--radius-md); border: 1px solid var(--border-color); margin-bottom: 1.25rem;">
+                <label
+                  style="display: flex; align-items: center; gap: 0.6rem; cursor: pointer; font-weight: 700; font-size: 0.9rem; color: var(--text-main);">
+                  <input type="checkbox" id="req-is-recurring"
+                    style="width: 18px; height: 18px; accent-color: var(--primary-600);">
+                  <span>🔄 Este empréstimo será recorrente (mesmo dia e horários toda semana)</span>
+                </label>
+
+                <div id="recurring-options-box"
+                  style="display: none; margin-top: 0.875rem; padding-top: 0.875rem; border-top: 1px dashed var(--border-color);">
+                  <div class="form-row">
+                    <div class="form-group" style="margin-bottom: 0;">
+                      <label class="form-label">Repetir por quantas semanas?</label>
+                      <select id="req-recurring-weeks" class="form-control">
+                        <option value="2">2 Semanas consecutivas</option>
+                        <option value="4" selected>4 Semanas (1 Mês)</option>
+                        <option value="8">8 Semanas (Bimestre)</option>
+                        <option value="12">12 Semanas (Semestre)</option>
+                      </select>
+                    </div>
+                  </div>
+                  <span class="form-hint">O sistema gerará os pedidos semanais automáticos para aprovação da TI/Coordenação.</span>
+                </div>
+              </div>
+
+              <!-- Purpose and Notes -->
+              <div class="form-group">
+                <label class="form-label">Objetivo Pedagógico / Atividade</label>
+                <textarea id="req-purpose" class="form-control"
+                  placeholder="Ex: Pesquisa guiada, simulação em software, formulário de avaliação..."></textarea>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Observações / Necessidades Especiais</label>
+                <input type="text" id="req-notes" class="form-control"
+                  placeholder="Ex: Precisa de extensor de tomada, carregadores, etc.">
+              </div>
+            </div>
+
+            <div class="card-footer">
+              <button type="button" class="btn btn-secondary"
+                onclick="window.app.switchTab('tab-calendar')">Cancelar</button>
+              <button type="submit" class="btn btn-primary btn-lg">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+                Enviar Solicitação para Aprovação
+              </button>
+            </div>
+          </div>
+        </form>
+      </section>
+
+      <!-- ==========================================
+           TAB 3: TRACKING PORTAL (TEACHER)
+           ========================================== -->
+      <section id="tab-tracking" class="tab-pane">
+        <div class="page-header-row">
+          <div class="page-title-group">
+            <h1>Acompanhamento de Solicitações</h1>
+            <p>Consulte o andamento dos seus pedidos de empréstimo e emita comprovantes digitais com QR Code.</p>
+          </div>
+          <button class="btn btn-primary" onclick="window.app.switchTab('tab-request')">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+            Nova Solicitação
+          </button>
+        </div>
+
+        <!-- Filter & Search Bar -->
+        <div class="filter-bar">
+          <div class="search-input-wrapper">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="text" id="tracking-search-input" class="form-control"
+              placeholder="Buscar por professor, código (REQ-...) ou disciplina...">
+          </div>
+
+          <div class="filter-actions-group">
+            <div class="segmented-control">
+              <button class="segmented-btn active" data-tracking-filter="all">Todos</button>
+              <button class="segmented-btn" data-tracking-filter="pending">Pendentes</button>
+              <button class="segmented-btn" data-tracking-filter="approved">Aprovados</button>
+              <button class="segmented-btn" data-tracking-filter="in_use">Em Uso</button>
+              <button class="segmented-btn" data-tracking-filter="returned">Devolvidos</button>
+              <button class="segmented-btn" data-tracking-filter="rejected">Recusados</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- List/Table Container -->
+        <div id="tracking-requests-container"></div>
+      </section>
+
+      <!-- ==========================================
+           TAB 4: EXECUTIVE BI & ANALYTICS DASHBOARD
+           ========================================== -->
+      <section id="tab-analytics" class="tab-pane">
+        <div class="page-header-row">
+          <div class="page-title-group">
+            <h1>Painel Executivo de BI & Analytics</h1>
+            <p>Métricas operacionais em tempo real, horários de pico, saúde da frota e ranking de engajamento tecnológico.</p>
+          </div>
+          <div style="display: flex; gap: 0.6rem; flex-wrap: wrap;">
+            <button class="btn btn-secondary btn-sm" onclick="window.app.exportCSV()">
+              📊 Exportar Excel (CSV)
+            </button>
+            <button class="btn btn-primary btn-sm" onclick="window.app.switchTab('tab-request')">
+              + Nova Reserva
+            </button>
+          </div>
+        </div>
+
+        <div id="analytics-dashboard-container"></div>
+      </section>
+
+      <!-- ==========================================
+           TAB 5: ADMIN / COORDINATION QUEUE & ITSM
+           ========================================== -->
+      <section id="tab-admin" class="tab-pane">
+        <div class="page-header-row">
+          <div class="page-title-group">
+            <h1>Painel de Gestão & Logística ITSM (TI / Coordenação)</h1>
+            <p>Controle central de aprovações, checklist de entrega física, conferência de devolução e trilha de auditoria.</p>
+          </div>
+          <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+            <button class="btn btn-secondary btn-sm" id="admin-btn-maintenance" onclick="window.app.openMaintenanceModal()">
+              🔧 Manutenção & Reparos <span id="admin-maint-badge" class="badge badge-pending" style="margin-left: 0.25rem; display: none;">0</span>
+            </button>
+            <button class="btn btn-secondary btn-sm" onclick="window.app.switchTab('tab-analytics')">
+              📈 Ver BI & Analytics
+            </button>
+            <button class="btn btn-secondary btn-sm" id="admin-btn-goto-settings" style="display: none;" onclick="window.app.switchTab('tab-settings')">
+              👑 Governança & Unidades
+            </button>
+          </div>
+        </div>
+
+        <!-- Dashboard Stats KPI Grid -->
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon-wrapper amber">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polyline points="12 6 12 12 16 14"></polyline>
+              </svg>
+            </div>
+            <div class="stat-content">
+              <div class="stat-value" id="stat-pending-count">0</div>
+              <div class="stat-label">Pedidos Aguardando Aprovação</div>
+              <div class="stat-meta">Requer ação da equipe</div>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon-wrapper blue">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+                <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+              </svg>
+            </div>
+            <div class="stat-content">
+              <div class="stat-value" id="stat-inuse-count">0</div>
+              <div class="stat-label">Empréstimos Em Uso Agora</div>
+              <div class="stat-meta">Aparelhos em salas de aula</div>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon-wrapper emerald">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                <line x1="8" y1="21" x2="16" y2="21"></line>
+                <line x1="12" y1="17" x2="12" y2="21"></line>
+              </svg>
+            </div>
+            <div class="stat-content">
+              <div class="stat-value" id="stat-total-notebooks">18</div>
+              <div class="stat-label">Notebooks Disponíveis</div>
+              <div class="stat-meta">Armários 01 & 02</div>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon-wrapper purple">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <rect x="4" y="2" width="16" height="20" rx="2" ry="2"></rect>
+                <line x1="12" y1="18" x2="12.01" y2="18"></line>
+              </svg>
+            </div>
+            <div class="stat-content">
+              <div class="stat-value" id="stat-total-tablets">16</div>
+              <div class="stat-label">Tablets Disponíveis</div>
+              <div class="stat-meta">Carrinho 01</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Filter Sub-tabs & Search for Admin -->
+        <div class="filter-bar">
+          <div class="segmented-control" style="flex-wrap: wrap;">
+            <button class="segmented-btn active" data-admin-filter="pending">🟡 Fila de Pendentes</button>
+            <button class="segmented-btn" data-admin-filter="approved">🟢 Aprovados (Aguardando Entrega)</button>
+            <button class="segmented-btn" data-admin-filter="in_use">🔵 Em Uso em Sala</button>
+            <button class="segmented-btn" data-admin-filter="returned">⚪ Devolvidos / Concluídos</button>
+            <button class="segmented-btn" data-admin-filter="all">📋 Todos os Pedidos</button>
+            <button class="segmented-btn" data-admin-filter="logs">🛡️ Auditoria (Logs)</button>
+          </div>
+
+          <div class="search-input-wrapper" style="min-width: 220px; max-width: 300px;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="text" id="admin-search-input" class="form-control"
+              placeholder="Filtrar fila da TI...">
+          </div>
+        </div>
+
+        <!-- Admin Table Queue -->
+        <div id="admin-requests-container"></div>
+      </section>
+
+      <!-- ==========================================
+           TAB USERS (EXCLUSIVE STI): MANAGE TI 1 & TI 2
+           ========================================== -->
+      <section id="tab-users" class="tab-pane">
+        <div class="page-header-row">
+          <div class="page-title-group">
+            <h1>👥 Gerenciamento de Usuários & Acessos (TI 1 e TI 2)</h1>
+            <p>Exclusivo STI: altere as senhas individuais de TI 1 e TI 2, ative/bloqueie contas, gerencie permissões operacionais e WhatsApp por unidade.</p>
+          </div>
+          <button class="btn btn-secondary btn-sm" onclick="window.app.switchTab('tab-settings')">
+            👑 Ver Governança & Unidades
+          </button>
+        </div>
+
+        <div id="sti-users-management-container"></div>
+      </section>
+
+      <!-- ==========================================
+           TAB 6: SUPER ADMIN EXCLUSIVE GOVERNANCE, UNITS & SETTINGS
+           ========================================== -->
+      <section id="tab-settings" class="tab-pane">
+        <div class="page-header-row">
+          <div class="page-title-group">
+            <h1>👑 Governança Super Admin: Unidades, Links & Configurações</h1>
+            <p>Privilégios exclusivos do Super Administrador: gerencie links dedicados por escola, monitore instabilidades, configure estoque e identidades visuais.</p>
+          </div>
+          <button class="btn btn-primary btn-sm" onclick="window.app.openTenantModal(null)">
+            + Criar Novo Link de Escola / Unidade
+          </button>
+        </div>
+
+        <!-- Super Admin Multi-Unit Links & Health Monitor -->
+        <div id="superadmin-dashboard-container" style="margin-bottom: 1.75rem;"></div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;" class="settings-grid-layout">
+          <!-- White-Label Brand & Organization Configurator -->
+          <div class="card" style="grid-column: span 2; border-color: var(--primary-200);">
+            <div class="card-header" style="background: var(--primary-50);">
+              <h2 class="card-title" style="color: var(--primary-600);">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path>
+                  <path d="M2 12h20"></path>
+                </svg>
+                🎨 Personalização White-Label (Multi-Organização / SaaS)
+              </h2>
+            </div>
+            <form id="whitelabel-settings-form">
+              <div class="card-body">
+                <div class="form-row">
+                  <div class="form-group" style="margin-bottom: 0;">
+                    <label class="form-label">Nome do Produto / Instituição</label>
+                    <input type="text" id="wl-org-name" class="form-control" value="Device-Reserve" placeholder="Ex: Device-Reserve ou Nome da Instituição" required>
+                  </div>
+                  <div class="form-group" style="margin-bottom: 0;">
+                    <label class="form-label">Subtítulo / Slogan da Plataforma</label>
+                    <input type="text" id="wl-org-subtitle" class="form-control" value="Plataforma de Gerenciamento e Empréstimo de Equipamentos" placeholder="Ex: Gestão Inteligente de Equipamentos">
+                  </div>
+                </div>
+              </div>
+              <div class="card-footer">
+                <button type="submit" class="btn btn-primary">Aplicar Identidade Visual</button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Inventory Quantity Config -->
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path
+                    d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z">
+                  </path>
+                  <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                  <line x1="12" y1="22.08" x2="12" y2="12"></line>
+                </svg>
+                Estoque de Equipamentos
+              </h2>
+            </div>
+            <form id="inventory-settings-form" onsubmit="window.app.saveInventoryForm(event); return false;">
+              <div class="card-body">
+                <h3 style="font-size: 0.95rem; font-weight: 700; margin-bottom: 0.75rem; color: var(--notebook-color);">
+                  💻 Notebooks</h3>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label class="form-label">Quantidade Total</label>
+                    <input type="number" id="inv-nb-total" class="form-control" min="0" max="500" placeholder="Ex: 30" required>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Em Manutenção</label>
+                    <input type="number" id="inv-nb-maint" class="form-control" min="0" max="500" placeholder="0">
+                  </div>
+                </div>
+
+                <hr style="border: 0; border-top: 1px solid var(--border-color); margin: 1rem 0;">
+
+                <h3 style="font-size: 0.95rem; font-weight: 700; margin-bottom: 0.75rem; color: var(--tablet-color);">
+                  📱 Tablets</h3>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label class="form-label">Quantidade Total</label>
+                    <input type="number" id="inv-tb-total" class="form-control" min="0" max="500" placeholder="Ex: 20" required>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Em Manutenção</label>
+                    <input type="number" id="inv-tb-maint" class="form-control" min="0" max="500" placeholder="0">
+                  </div>
+                </div>
+              </div>
+              <div class="card-footer">
+                <button type="submit" class="btn btn-primary" onclick="window.app.saveInventoryForm(event)">Salvar Estoque</button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Tech Team Contacts & Portfolio Privacy Mode -->
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="9" cy="7" r="4"></circle>
+                  <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                </svg>
+                Equipe Responsável & Privacidade
+              </h2>
+            </div>
+            <form id="tech-team-settings-form">
+              <div class="card-body">
+                <div class="form-row">
+                  <div class="form-group">
+                    <label class="form-label">Responsável TI 1 (Nome)</label>
+                    <input type="text" id="tech1-name" class="form-control" value="TI 1">
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">WhatsApp TI 1</label>
+                    <input type="text" id="tech1-phone" class="form-control" value="(11) 99999-0101">
+                  </div>
+                </div>
+
+                <div class="form-row">
+                  <div class="form-group">
+                    <label class="form-label">Responsável TI 2 (Nome)</label>
+                    <input type="text" id="tech2-name" class="form-control" value="TI 2">
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">WhatsApp TI 2</label>
+                    <input type="text" id="tech2-phone" class="form-control" value="(11) 99999-0202">
+                  </div>
+                </div>
+
+                <div style="background: var(--bg-card-subtle); padding: 0.85rem; border-radius: var(--radius-md); border: 1px solid var(--border-color);">
+                  <label style="display: flex; align-items: center; gap: 0.5rem; font-size: 0.85rem; font-weight: 700; cursor: pointer;">
+                    <input type="checkbox" id="demo-mask-phones-toggle" style="width: 16px; height: 16px; accent-color: var(--primary-600);">
+                    <span>🔒 Mascarar telefones na tela (Modo Privacidade / Portfólio)</span>
+                  </label>
+                  <p style="font-size: 0.75rem; color: var(--text-muted); margin-top: 0.25rem;">
+                    Oculta os dígitos centrais dos números nos modais de compartilhamento.
+                  </p>
+                </div>
+              </div>
+              <div class="card-footer">
+                <button type="submit" class="btn btn-primary">Salvar Contatos & Privacidade</button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Notification Alert Channels Card -->
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                  <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                </svg>
+                Alertas de Novos Pedidos
+              </h2>
+            </div>
+            <form id="notification-settings-form">
+              <div class="card-body">
+                <!-- Browser Desktop Push -->
+                <div
+                  style="background: var(--bg-card-subtle); padding: 0.875rem; border-radius: var(--radius-md); margin-bottom: 1rem; border: 1px solid var(--border-color);">
+                  <div
+                    style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.5rem;">
+                    <label
+                      style="font-weight: 700; font-size: 0.875rem; display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                      <input type="checkbox" id="notif-push-toggle" checked
+                        style="width: 16px; height: 16px; accent-color: var(--primary-600);">
+                      Notificações na Tela (Web Push)
+                    </label>
+                    <span id="push-perm-status" class="badge badge-approved">Ativo</span>
+                  </div>
+                  <p style="font-size: 0.775rem; color: var(--text-muted); margin-bottom: 0.6rem;">
+                    Avisa no canto da tela sempre que um professor enviar uma solicitação.
+                  </p>
+                  <button type="button" class="btn btn-secondary btn-sm" id="req-push-perm-btn">
+                    🔔 Ativar Permissão no Navegador
+                  </button>
+                </div>
+
+                <!-- Sound Alert -->
+                <div
+                  style="background: var(--bg-card-subtle); padding: 0.875rem; border-radius: var(--radius-md); margin-bottom: 1rem; border: 1px solid var(--border-color);">
+                  <div style="display: flex; align-items: center; justify-content: space-between;">
+                    <label
+                      style="font-weight: 700; font-size: 0.875rem; display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                      <input type="checkbox" id="notif-sound-toggle" checked
+                        style="width: 16px; height: 16px; accent-color: var(--primary-600);">
+                      Aviso Sonoro Sintetizado (Web Audio API)
+                    </label>
+                    <button type="button" class="btn btn-ghost btn-sm" id="test-sound-btn"
+                      style="color: var(--primary-500); font-weight: 700;">
+                      🔊 Testar Som
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Email Target -->
+                <div class="form-group" style="margin-bottom: 0;">
+                  <label class="form-label">E-mail Institucional da TI / Coordenação</label>
+                  <input type="email" id="notif-email-input" class="form-control"
+                    placeholder="ti@colegio.edu.br" value="ti@colegio.edu.br">
+                </div>
+              </div>
+              <div class="card-footer">
+                <button type="submit" class="btn btn-primary">Salvar Alertas</button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Security & Clean Database Card -->
+          <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+            <div class="card">
+              <div class="card-header">
+                <h2 class="card-title">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                  </svg>
+                  Segurança do Administrador
+                </h2>
+              </div>
+              <form id="admin-password-form">
+                <div class="card-body">
+                  <div class="form-group" style="margin-bottom: 0;">
+                    <label class="form-label">Alterar Senha de Acesso TI</label>
+                    <input type="password" id="new-admin-password" class="form-control"
+                      placeholder="Digite uma nova senha segura (mín. 4 dígitos)" minlength="4">
+                  </div>
+                </div>
+                <div class="card-footer">
+                  <button type="submit" class="btn btn-primary">Atualizar Senha</button>
+                </div>
+              </form>
+            </div>
+
+            <div class="card" style="border-color: var(--status-rejected-border);">
+              <div class="card-header" style="background: var(--status-rejected-bg);">
+                <h2 class="card-title" style="color: var(--status-rejected);">
+                  🗑️ Limpeza de Dados para Início Oficial
+                </h2>
+              </div>
+              <div class="card-body">
+                <p style="font-size: 0.825rem; color: var(--text-muted); margin-bottom: 1rem;">
+                  Apague todos os exemplos de demonstração para deixar a agenda 100% limpa, ou recarregue os exemplos para apresentações de portfólio.
+                </p>
+                <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+                  <button class="btn btn-danger btn-sm" id="clear-all-requests-btn" onclick="window.app.clearAllRequests()">
+                    🗑️ Zerar Agenda
+                  </button>
+                  <button class="btn btn-secondary btn-sm" id="reset-demo-data-btn" onclick="window.app.resetDemoData()">
+                    🔄 Recarregar Dados Demo
+                  </button>
+                  <button class="btn btn-secondary btn-sm" onclick="window.app.exportJSON()">
+                    📦 Exportar Backup JSON
+                  </button>
+                  <button class="btn btn-secondary btn-sm" onclick="document.getElementById('import-json-input').click()">
+                    📥 Restaurar Backup JSON
+                  </button>
+                  <input type="file" id="import-json-input" accept=".json" style="display: none;">
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+      <div class="footer-inner">
+        <p>💻 <strong id="footer-brand-title">Device-Reserve</strong> &bull; <span id="footer-brand-subtitle">Plataforma de Gerenciamento e Empréstimo de Equipamentos</span></p>
+        <span style="font-weight: 600; color: var(--primary-500);">Enterprise Asset & Loan Management SaaS</span>
+      </div>
+    </footer>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       MODALS
+       ========================================== -->
+
+  <!-- Admin Login Modal -->
+  <div class="modal-backdrop" id="admin-login-modal">
+    <div class="modal-container" style="max-width: 440px;">
+      <div class="modal-header">
+        <h3 class="modal-title" style="display: flex; align-items: center; gap: 0.5rem;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+            style="color: var(--primary-600);">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+          Autenticação Administrativa (TI / Gestão)
+        </h3>
+        <button class="modal-close-btn" data-close-modal>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <form id="admin-login-form" onsubmit="window.app.submitAdminLogin(event); return false;">
+        <div class="modal-body">
+          <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1.25rem;">
+            Área restrita para aprovação de empréstimos, checklist físico ITSM, auditoria e personalização White-Label.
+          </p>
+
+          <div class="form-group" style="margin-bottom: 1rem;">
+            <label class="form-label">Selecione o Perfil da Equipe</label>
+            <select id="admin-user-select" class="form-control">
+              <option value="ti1">💻 TI 1</option>
+              <option value="ti2">💻 TI 2</option>
+              <option value="sti">💻 STI</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Senha de Acesso</label>
+            <input type="password" id="admin-password-input" class="form-control" placeholder="Digite sua credencial de acesso"
+              required autofocus>
+          </div>
+
+          <!-- Quick Demo Access for LinkedIn / Portfolio Visitors -->
+          <div style="margin-top: 1rem; padding-top: 1rem; border-top: 1px dashed var(--border-color); text-align: center;">
+            <span style="font-size: 0.75rem; color: var(--text-muted); display: block; margin-bottom: 0.5rem;">
+              Visitando o projeto pelo LinkedIn ou GitHub?
+            </span>
+            <button type="button" class="btn btn-secondary btn-sm" style="width: 100%; border-color: var(--primary-500); color: var(--primary-500); font-weight: 700;" onclick="window.app.enterDemoAdminMode()">
+              ✨ Acesso Rápido Demonstração (1-Clique)
+            </button>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close-modal>Cancelar</button>
+          <button type="submit" class="btn btn-primary" onclick="window.app.submitAdminLogin(event)">Entrar no Painel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ITSM Handover & Return Checklist Modal -->
+  <div class="modal-backdrop" id="handover-modal">
+    <div class="modal-container" style="max-width: 500px;">
+      <div class="modal-header">
+        <h3 class="modal-title" id="handover-modal-title">Checklist de Movimentação</h3>
+        <button class="modal-close-btn" data-close-modal>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <form id="handover-form">
+        <div class="modal-body" id="handover-modal-body"></div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close-modal>Cancelar</button>
+          <button type="submit" class="btn btn-primary" id="handover-submit-btn">Confirmar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Request Details & Voucher Modal -->
+  <div class="modal-backdrop" id="request-details-modal">
+    <div class="modal-container" style="max-width: 620px;">
+      <div class="modal-header">
+        <h3 class="modal-title">Comprovante Digital & Termo de Responsabilidade</h3>
+        <button class="modal-close-btn" data-close-modal>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body" id="details-modal-body"></div>
+      <div class="modal-footer" id="details-modal-footer"></div>
+    </div>
+  </div>
+
+  <!-- WhatsApp Share Modal (Envio Rápido para TI) -->
+  <div class="modal-backdrop" id="whatsapp-share-modal">
+    <div class="modal-container" style="max-width: 520px;">
+      <div class="modal-header" style="background: var(--status-approved-bg); border-bottom: 1px solid var(--status-approved-border);">
+        <h3 class="modal-title" style="color: var(--status-approved); display: flex; align-items: center; gap: 0.6rem;">
+          <span style="font-size: 1.4rem;">🎉</span>
+          <span>Reserva Criada com Sucesso!</span>
+        </h3>
+        <button class="modal-close-btn" data-close-modal>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body" id="whatsapp-share-modal-body"></div>
+      <div class="modal-footer" style="display: flex; justify-content: space-between; align-items: center;">
+        <button type="button" class="btn btn-secondary" id="whatsapp-share-view-voucher-btn">
+          📄 Ver Comprovante & QR Code
+        </button>
+        <button type="button" class="btn btn-primary" data-close-modal>
+          Concluir
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Rejection Justification Modal -->
+  <div class="modal-backdrop" id="reject-modal">
+    <div class="modal-container" style="max-width: 480px;">
+      <div class="modal-header">
+        <h3 class="modal-title" style="color: var(--status-rejected);">Recusar Solicitação</h3>
+        <button class="modal-close-btn" data-close-modal>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <form id="reject-form">
+        <div class="modal-body">
+          <p style="font-size: 0.875rem; color: var(--text-muted); margin-bottom: 1rem;">
+            Informe ao professor o motivo pelo qual a solicitação não pôde ser atendida (ex: indisponibilidade de
+            estoque, manutenção preventiva ou choque de horários).
+          </p>
+          <div class="form-group">
+            <label class="form-label">Justificativa <span class="required">*</span></label>
+            <textarea id="reject-reason-input" class="form-control"
+              placeholder="Ex: Equipamentos em manutenção preventiva. Sugerimos reagendar para a próxima quinta-feira."
+              required></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close-modal>Cancelar</button>
+          <button type="submit" class="btn btn-danger">Confirmar Recusa</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Clear Confirmation Modal -->
+  <div class="modal-backdrop" id="clear-confirm-modal">
+    <div class="modal-container" style="max-width: 440px;">
+      <div class="modal-header" style="background: var(--status-rejected-bg); border-color: var(--status-rejected-border);">
+        <h3 class="modal-title" style="color: var(--status-rejected); display: flex; align-items: center; gap: 0.5rem;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <polyline points="3 6 5 6 21 6"></polyline>
+            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+          </svg>
+          Zerar Todas as Reservas
+        </h3>
+        <button class="modal-close-btn" data-close-modal>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size: 0.9rem; color: var(--text-main); font-weight: 600; margin-bottom: 0.75rem;">
+          Tem certeza de que deseja apagar todos os agendamentos e exemplos?
+        </p>
+        <p style="font-size: 0.825rem; color: var(--text-muted); line-height: 1.5;">
+          Esta ação irá limpar todo o histórico de reservas e deixará o calendário 100% livre para uso oficial do colégio.
+        </p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-close-modal>Cancelar</button>
+        <button type="button" class="btn btn-danger" onclick="window.app.confirmClearAll()">
+          🗑️ Sim, Limpar Tudo e Zerar Agenda
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Multi-Tenant Unit Provisioning & Access Modal (Sistema Mãe) -->
+  <div class="modal-backdrop" id="tenant-modal">
+    <div class="modal-container" style="max-width: 600px;">
+      <div class="modal-header">
+        <h3 class="modal-title" id="tenant-modal-title">🏫 Cadastrar / Configurar Escola (Unidade)</h3>
+        <button class="modal-close-btn" data-close-modal>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <form id="tenant-form" onsubmit="window.app.submitTenantForm(event); return false;">
+        <div class="modal-body">
+          <input type="hidden" id="tenant-edit-id" value="">
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Nome da Escola / Unidade <span class="required">*</span></label>
+              <input type="text" id="tenant-name-input" class="form-control" placeholder="Ex: Colégio Horizonte (Unidade Sul)" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Cidade / Campus / Subtítulo</label>
+              <input type="text" id="tenant-city-input" class="form-control" placeholder="Ex: Brasília - DF (Asa Sul)">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Código Único (Slug URL)</label>
+              <input type="text" id="tenant-slug-input" class="form-control" placeholder="Ex: colegio-horizonte">
+              <span class="form-hint">Usado no link direto: <code>?unidade=colegio-horizonte</code></span>
+            </div>
+            <div class="form-group">
+              <label class="form-label">🔑 Senha de Acesso TI Desta Escola</label>
+              <input type="text" id="tenant-password-input" class="form-control" placeholder="Ex: 1844 ou ti2026" required>
+              <span class="form-hint">Senha exclusiva para a equipe de TI desta unidade.</span>
+            </div>
+          </div>
+
+          <div style="background: var(--bg-card-subtle); padding: 0.9rem; border-radius: var(--radius-md); border: 1px solid var(--border-color); margin-bottom: 1rem;">
+            <div style="font-size: 0.82rem; font-weight: 800; color: var(--text-main); margin-bottom: 0.65rem;">
+              📦 Estoque Inicial & Manutenção da Unidade
+            </div>
+            <div class="form-row" style="margin-bottom: 0.5rem;">
+              <div class="form-group" style="margin-bottom: 0;">
+                <label class="form-label" style="color: var(--notebook-color);">💻 Notebooks (Total)</label>
+                <input type="number" id="tenant-nb-total" class="form-control" min="0" max="500" value="25" required>
+              </div>
+              <div class="form-group" style="margin-bottom: 0;">
+                <label class="form-label">Notebooks em Manutenção</label>
+                <input type="number" id="tenant-nb-maint" class="form-control" min="0" max="500" value="0">
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group" style="margin-bottom: 0;">
+                <label class="form-label" style="color: var(--tablet-color);">📱 Tablets (Total)</label>
+                <input type="number" id="tenant-tb-total" class="form-control" min="0" max="500" value="20" required>
+              </div>
+              <div class="form-group" style="margin-bottom: 0;">
+                <label class="form-label">Tablets em Manutenção</label>
+                <input type="number" id="tenant-tb-maint" class="form-control" min="0" max="500" value="0">
+              </div>
+            </div>
+          </div>
+
+          <div style="background: var(--bg-card-subtle); padding: 0.9rem; border-radius: var(--radius-md); border: 1px solid var(--border-color);">
+            <div style="font-size: 0.82rem; font-weight: 800; color: var(--text-main); margin-bottom: 0.65rem;">
+              👨‍💻 Equipe de Suporte TI Local Desta Escola (WhatsApp)
+            </div>
+            <div class="form-row" style="margin-bottom: 0.5rem;">
+              <div class="form-group" style="margin-bottom: 0;">
+                <label class="form-label">Analista TI 1 (Nome)</label>
+                <input type="text" id="tenant-tech1-name" class="form-control" placeholder="Ex: Lucas (Suporte Local)" value="Analista TI 01 (Unidade)">
+              </div>
+              <div class="form-group" style="margin-bottom: 0;">
+                <label class="form-label">WhatsApp TI 1</label>
+                <input type="text" id="tenant-tech1-phone" class="form-control" placeholder="(61) 99999-0101" value="(61) 99999-0101">
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group" style="margin-bottom: 0;">
+                <label class="form-label">Analista TI 2 (Nome)</label>
+                <input type="text" id="tenant-tech2-name" class="form-control" placeholder="Ex: Mariana (Infra)" value="Analista TI 02 (Unidade)">
+              </div>
+              <div class="form-group" style="margin-bottom: 0;">
+                <label class="form-label">WhatsApp TI 2</label>
+                <input type="text" id="tenant-tech2-phone" class="form-control" placeholder="(61) 99999-0202" value="(61) 99999-0202">
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close-modal>Cancelar</button>
+          <button type="submit" class="btn btn-primary">Salvar Escola / Unidade</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal de Gestão de Manutenção & Alta de Equipamentos (ITSM) -->
+  <div class="modal-backdrop" id="maintenance-modal">
+    <div class="modal-container" style="max-width: 520px;">
+      <div class="modal-header">
+        <h3 class="modal-title">🔧 Gestão de Manutenção & Reparo de Ativos</h3>
+        <button class="modal-close-btn" data-close-modal>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <form id="maintenance-form" onsubmit="window.app.submitMaintenanceForm(event); return false;">
+        <div class="modal-body" id="maintenance-modal-body"></div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close-modal>Cancelar</button>
+          <button type="submit" class="btn btn-primary" id="maintenance-submit-btn">Confirmar Operação</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Command Palette Modal (Ctrl + K) -->
+  <div class="modal-backdrop" id="command-palette-modal">
+    <div class="modal-container cmd-palette-container" style="max-width: 580px;">
+      <div class="cmd-palette-search-bar">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="color: var(--primary-500); flex-shrink: 0;">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input type="text" id="cmd-palette-input" class="cmd-palette-input" placeholder="Digite o código (#REQ-...), nome do professor ou comando..." autocomplete="off">
+        <kbd class="cmd-esc-hint" data-close-modal>ESC</kbd>
+      </div>
+      <div class="cmd-palette-results" id="cmd-palette-results"></div>
+    </div>
+  </div>
+
+  <!-- Notificações rápidas (toast) -->
+  <div id="toast-container"></div>
+
+  <!-- Módulo principal da aplicação -->
+  <script type="module" src="js/app.js?v=48"></script>
+</body>
+
+</html>
